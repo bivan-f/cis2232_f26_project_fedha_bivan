@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Pokemon Type Report</title>
+
+    <style>
+
+        body{
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            padding:20px;
+        }
+
+        table{
+            background:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Pokemon Type Report</h1>
+
+<form th:action="@{/pokemon/report}"
+      method="post">
+
+    Pokemon Type:
+
+    <input type="text"
+           name="cardType">
+
+    <input type="submit"
+           value="Run Report">
+
+</form>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>HP</th>
+    </tr>
+
+    <tr th:each="card : ${cards}">
+
+        <td th:text="${card.id}"></td>
+
+        <td th:text="${card.cardName}"></td>
+
+        <td th:text="${card.cardType}"></td>
+
+        <td th:text="${card.cardHitPoints}"></td>
+
+    </tr>
+
+</table>
+
+<br>
+
+<a href="/pokemon">
+
+    Back To Main Menu
+
+</a>
+
+</body>
+</html>

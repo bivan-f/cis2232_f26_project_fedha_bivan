@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Pokemon Cards</title>
+
+    <style>
+
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            background: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Pokemon Cards</h1>
+
+<a href="/pokemon/add">
+    Add Pokemon Card
+</a>
+
+|
+
+<a href="/pokemon/report">
+    Pokemon Type Report
+</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>HP</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="card : ${cards}">
+
+        <td th:text="${card.id}"></td>
+        <td th:text="${card.cardName}"></td>
+        <td th:text="${card.cardType}"></td>
+        <td th:text="${card.cardHitPoints}"></td>
+
+        <td>
+
+            <a th:href="@{/pokemon/edit/{id}(id=${card.id})}">
+                Edit
+            </a>
+
+            |
+
+            <a th:href="@{/pokemon/delete/{id}(id=${card.id})}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

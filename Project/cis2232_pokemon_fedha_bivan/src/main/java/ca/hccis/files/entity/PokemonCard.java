@@ -1,77 +1,78 @@
 package ca.hccis.files.entity;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
+@Entity
+@Table(name = "pokemon_cards")
 public class PokemonCard {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    private int id;
-    private String name;
-    private String type;
-    private int hitPoints;
-    private String attackName;
-    private int attackDamage;
+    @NotBlank
+    private String cardName;
 
-    /**
-     * Creates a Pokemon card.
-     *
-     * @param id Card ID
-     * @param name Name of the Pokemon
-     * @param type Type of the Pokemon
-     * @param hitPoints Hit points of the Pokemon
-     * @param attackName Name of the attack
-     * @param attackDamage Damage caused by the attack
-     */
-    public PokemonCard(int id, String name, String type,
-                       int hitPoints, String attackName,
-                       int attackDamage) {
+    @NotBlank
+    private String cardType;
 
-        this.id = id;
-        this.name = name;
-        this.type = type;
-        this.hitPoints = hitPoints;
-        this.attackName = attackName;
-        this.attackDamage = attackDamage;
+    @Positive
+    private int cardHitPoints;
+
+    private String cardAttackName;
+
+    private int cardAttackDamage;
+
+    public PokemonCard() {
     }
 
-    /**
-     * Gets the ID of the card.
-     *
-     * @return card ID
-     */
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    /**
-     * Gets the hit points of the card.
-     *
-     * @return hit points
-     */
-    public int getHitPoints() {
-        return hitPoints;
+    public void setId(Integer id) {
+        this.id = id;
     }
 
-    /**
-     * Gets the attack damage of the card.
-     *
-     * @return attack damage
-     */
-    public int getAttackDamage() {
-        return attackDamage;
+    public String getCardName() {
+        return cardName;
     }
 
-    /**
-     * Displays the card information.
-     *
-     * @return card information
-     */
-    public String toString() {
+    public void setCardName(String cardName) {
+        this.cardName = cardName;
+    }
 
-        return "ID: " + id
-                + " | Name: " + name
-                + " | Type: " + type
-                + " | HP: " + hitPoints
-                + " | Attack: " + attackName
-                + " | Damage: " + attackDamage;
+    public String getCardType() {
+        return cardType;
+    }
+
+    public void setCardType(String cardType) {
+        this.cardType = cardType;
+    }
+
+    public int getCardHitPoints() {
+        return cardHitPoints;
+    }
+
+    public void setCardHitPoints(int cardHitPoints) {
+        this.cardHitPoints = cardHitPoints;
+    }
+
+    public String getCardAttackName() {
+        return cardAttackName;
+    }
+
+    public void setCardAttackName(String cardAttackName) {
+        this.cardAttackName = cardAttackName;
+    }
+
+    public int getCardAttackDamage() {
+        return cardAttackDamage;
+    }
+
+    public void setCardAttackDamage(int cardAttackDamage) {
+        this.cardAttackDamage = cardAttackDamage;
     }
 }
