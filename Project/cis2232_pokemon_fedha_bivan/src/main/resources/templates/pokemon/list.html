@@ -4,18 +4,206 @@
 
 <head>
 
-    <title>Pokemon Cards</title>
+    <title>Pokemon Card Management System</title>
 
     <style>
 
-        body {
-            background-color: lightblue;
-            font-family: Arial, sans-serif;
-            padding: 20px;
+        *{
+            box-sizing:border-box;
         }
 
-        table {
-            background: white;
+        body{
+
+            background:linear-gradient(to right,#d8ecff,#eef8ff);
+
+            font-family:Segoe UI, Arial, sans-serif;
+
+            padding:40px;
+        }
+
+        .container{
+
+            max-width:1200px;
+
+            margin:auto;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            box-shadow:0 4px 25px rgba(0,0,0,.15);
+        }
+
+        .header{
+
+            text-align:center;
+
+            margin-bottom:40px;
+        }
+
+        .header h1{
+
+            color:#0056b3;
+
+            margin-bottom:10px;
+
+            font-size:40px;
+        }
+
+        .header p{
+
+            color:#666;
+
+            font-size:18px;
+        }
+
+        .menu{
+
+            display:flex;
+
+            gap:15px;
+
+            margin-bottom:30px;
+        }
+
+        .menu a{
+
+            background:#0077cc;
+
+            color:white;
+
+            padding:12px 20px;
+
+            border-radius:8px;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+        .menu a:hover{
+
+            background:#005fa3;
+        }
+
+        .search-box{
+
+            background:#f5f9ff;
+
+            padding:25px;
+
+            border-radius:12px;
+
+            margin-bottom:30px;
+        }
+
+        .search-box h3{
+
+            margin-bottom:15px;
+
+            color:#0056b3;
+        }
+
+        input[type=text]{
+
+            width:100%;
+
+            padding:15px;
+
+            border:1px solid #ccc;
+
+            border-radius:8px;
+
+            margin-bottom:15px;
+
+            font-size:16px;
+        }
+
+        input[type=submit]{
+
+            background:#28a745;
+
+            color:white;
+
+            border:none;
+
+            padding:12px 25px;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            font-size:16px;
+        }
+
+        input[type=submit]:hover{
+
+            background:#1f7f34;
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+        }
+
+        th{
+
+            background:#0077cc;
+
+            color:white;
+
+            padding:15px;
+
+            text-align:left;
+        }
+
+        td{
+
+            padding:15px;
+
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:nth-child(even){
+
+            background:#f8fbff;
+        }
+
+        tr:hover{
+
+            background:#eaf4ff;
+        }
+
+        .action-links a{
+
+            text-decoration:none;
+
+            font-weight:bold;
+
+            margin-right:12px;
+        }
+
+        .edit-link{
+
+            color:#0077cc;
+        }
+
+        .delete-link{
+
+            color:#dc3545;
+        }
+
+        .footer{
+
+            text-align:center;
+
+            margin-top:30px;
+
+            color:#666;
         }
 
     </style>
@@ -26,30 +214,49 @@
 
 <div class="container">
 
-    <h1>Pokemon Card Management</h1>
+    <div class="header">
 
-    <div class="menu">
+        <h1>Pokemon Card Management System</h1>
 
-        <a href="/pokemon/add">Add Pokemon</a>
-
-        |
-
-        <a href="/pokemon/report">Type Report</a>
+        <p>
+            CIS2232 Final Project
+        </p>
 
     </div>
 
-    <form action="/pokemon/search"
-          method="get">
+    <div class="menu">
 
-        Search By Type:
+        <a href="/pokemon/add">
 
-        <input type="text"
-               name="type">
+            Add Pokemon
 
-        <input type="submit"
-               value="Search">
+        </a>
 
-    </form>
+        <a href="/pokemon/report">
+
+            Pokemon Report
+
+        </a>
+
+    </div>
+
+    <div class="search-box">
+
+        <h3>Search Pokemon By Type</h3>
+
+        <form action="/pokemon/search"
+              method="get">
+
+            <input type="text"
+                   name="type"
+                   placeholder="Enter type (Fire, Water, Grass...)">
+
+            <input type="submit"
+                   value="Search">
+
+        </form>
+
+    </div>
 
     <table>
 
@@ -85,15 +292,15 @@
 
             <td th:text="${card.cardAttackDamage}"></td>
 
-            <td>
+            <td class="action-links">
 
-                <a th:href="@{/pokemon/edit/{id}(id=${card.id})}">
+                <a class="edit-link"
+                   th:href="@{/pokemon/edit/{id}(id=${card.id})}">
                     Edit
                 </a>
 
-                |
-
-                <a th:href="@{/pokemon/delete/{id}(id=${card.id})}">
+                <a class="delete-link"
+                   th:href="@{/pokemon/delete/{id}(id=${card.id})}">
                     Delete
                 </a>
 
@@ -103,7 +310,14 @@
 
     </table>
 
+    <div class="footer">
+
+        Pokemon Project • Spring Boot • REST API • GraphQL
+
+    </div>
+
 </div>
 
 </body>
+
 </html>

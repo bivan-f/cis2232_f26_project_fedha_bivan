@@ -1,4 +1,4 @@
-package ca.hccis.files.controller;
+package ca.hccis.files.graphql;
 
 import ca.hccis.files.entity.PokemonCard;
 import ca.hccis.files.repository.PokemonCardRepository;
