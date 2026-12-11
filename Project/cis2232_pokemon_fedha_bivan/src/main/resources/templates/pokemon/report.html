@@ -8,14 +8,14 @@
 
     <style>
 
-        body{
+        body {
             background-color: lightblue;
             font-family: Arial, sans-serif;
-            padding:20px;
+            padding: 20px;
         }
 
-        table{
-            background:white;
+        table {
+            background: white;
         }
 
     </style>
@@ -24,53 +24,57 @@
 
 <body>
 
-<h1>Pokemon Type Report</h1>
+<div class="container">
 
-<form th:action="@{/pokemon/report}"
-      method="post">
+    <h1>Pokemon Type Report</h1>
 
-    Pokemon Type:
+    <form th:action="@{/pokemon/report}"
+          method="post">
 
-    <input type="text"
-           name="cardType">
+        <label>Pokemon Type</label>
 
-    <input type="submit"
-           value="Run Report">
+        <input type="text"
+               name="cardType">
 
-</form>
+        <input type="submit"
+               value="Run Report">
 
-<br><br>
+    </form>
 
-<table border="1">
+    <table>
 
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Type</th>
-        <th>HP</th>
-    </tr>
+        <tr>
 
-    <tr th:each="card : ${cards}">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>HP</th>
 
-        <td th:text="${card.id}"></td>
+        </tr>
 
-        <td th:text="${card.cardName}"></td>
+        <tr th:each="card : ${cards}">
 
-        <td th:text="${card.cardType}"></td>
+            <td th:text="${card.id}"></td>
 
-        <td th:text="${card.cardHitPoints}"></td>
+            <td th:text="${card.cardName}"></td>
 
-    </tr>
+            <td th:text="${card.cardType}"></td>
 
-</table>
+            <td th:text="${card.cardHitPoints}"></td>
 
-<br>
+        </tr>
 
-<a href="/pokemon">
+    </table>
 
-    Back To Main Menu
+    <br>
 
-</a>
+    <a href="/pokemon">
+
+        Back
+
+    </a>
+
+</div>
 
 </body>
 </html>

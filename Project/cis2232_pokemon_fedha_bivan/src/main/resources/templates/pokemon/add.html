@@ -17,41 +17,51 @@
 </head>
 <body>
 
-<h1>Add Pokemon Card</h1>
+<div class="container">
 
-<form th:action="@{/pokemon/add}"
-      th:object="${pokemonCard}"
-      method="post">
+    <h1>Add Pokemon Card</h1>
 
-    Name:
-    <input type="text"
-           th:field="*{cardName}">
-    <br><br>
+    <form th:action="@{/pokemon/add}"
+          method="post"
+          th:object="${pokemonCard}">
 
-    Type:
-    <input type="text"
-           th:field="*{cardType}">
-    <br><br>
+        <label>Name</label>
 
-    HP:
-    <input type="number"
-           th:field="*{cardHitPoints}">
-    <br><br>
+        <input type="text"
+               th:field="*{cardName}">
 
-    Attack:
-    <input type="text"
-           th:field="*{cardAttackName}">
-    <br><br>
+        <label>Type</label>
 
-    Damage:
-    <input type="number"
-           th:field="*{cardAttackDamage}">
-    <br><br>
+        <input type="text"
+               th:field="*{cardType}">
 
-    <input type="submit"
-           value="Save">
+        <label>HP</label>
 
-</form>
+        <input type="number"
+               th:field="*{cardHitPoints}">
+
+        <label>Attack Name</label>
+
+        <input type="text"
+               th:field="*{cardAttackName}">
+
+        <label>Attack Damage</label>
+
+        <input type="number"
+               th:field="*{cardAttackDamage}">
+
+        <input type="submit"
+               value="Save Pokemon">
+
+    </form>
+
+    <br>
+
+    <a href="/pokemon">
+        Back
+    </a>
+
+</div>
 
 </body>
 </html>

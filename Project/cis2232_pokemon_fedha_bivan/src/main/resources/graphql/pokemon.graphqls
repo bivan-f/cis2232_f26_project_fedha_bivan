@@ -1,0 +1,12 @@
+type PokemonCard {
+    id: ID
+    cardName: String
+    cardType: String
+    cardHitPoints: Int
+    cardAttackName: String
+    cardAttackDamage: Int
+}
+
+type Query {
+    allPokemon: [PokemonCard]
+}

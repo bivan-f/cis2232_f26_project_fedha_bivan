@@ -15,6 +15,16 @@ import java.io.FileWriter;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Controls Pokémon Card functionality.
+ *
+ * Handles CRUD operations, reports,
+ * searching and business validation.
+ *
+ * @author Bivan Fedha
+ * @since 2026
+ */
+
 @Controller
 @RequestMapping("/pokemon")
 public class PokemonCardController {
@@ -28,6 +38,19 @@ public class PokemonCardController {
         model.addAttribute(
                 "cards",
                 repository.findAll());
+
+        return "pokemon/list";
+    }
+
+    @GetMapping("/search")
+    public String search(
+            @RequestParam String type,
+            Model model) {
+
+        model.addAttribute(
+                "cards",
+                repository.findByCardTypeContainingIgnoreCase(
+                        type));
 
         return "pokemon/list";
     }
@@ -50,6 +73,15 @@ public class PokemonCardController {
         if (result.hasErrors()) {
             return "pokemon/add";
         }
+        if (pokemonCard.getCardHitPoints() > 1000) {
+
+            result.rejectValue(
+                    "cardHitPoints",
+                    "",
+                    "HP cannot be greater than 1000");
+
+            return "pokemon/add";
+        }
 
         repository.save(pokemonCard);
 
@@ -66,6 +98,7 @@ public class PokemonCardController {
                 repository.findById(id).orElse(null));
 
         return "pokemon/edit";
+
     }
 
     @PostMapping("/update")
@@ -73,7 +106,13 @@ public class PokemonCardController {
             @Valid PokemonCard pokemonCard,
             BindingResult result) {
 
-        if (result.hasErrors()) {
+        if (pokemonCard.getCardHitPoints() > 1000) {
+
+            result.rejectValue(
+                    "cardHitPoints",
+                    "",
+                    "HP cannot be greater than 1000");
+
             return "pokemon/edit";
         }
 

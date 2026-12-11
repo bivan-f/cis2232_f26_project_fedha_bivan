@@ -24,54 +24,86 @@
 
 <body>
 
-<h1>Pokemon Cards</h1>
+<div class="container">
 
-<a href="/pokemon/add">
-    Add Pokemon Card
-</a>
+    <h1>Pokemon Card Management</h1>
 
-|
+    <div class="menu">
 
-<a href="/pokemon/report">
-    Pokemon Type Report
-</a>
+        <a href="/pokemon/add">Add Pokemon</a>
 
-<br><br>
+        |
 
-<table border="1">
+        <a href="/pokemon/report">Type Report</a>
 
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Type</th>
-        <th>HP</th>
-        <th>Actions</th>
-    </tr>
+    </div>
 
-    <tr th:each="card : ${cards}">
+    <form action="/pokemon/search"
+          method="get">
 
-        <td th:text="${card.id}"></td>
-        <td th:text="${card.cardName}"></td>
-        <td th:text="${card.cardType}"></td>
-        <td th:text="${card.cardHitPoints}"></td>
+        Search By Type:
 
-        <td>
+        <input type="text"
+               name="type">
 
-            <a th:href="@{/pokemon/edit/{id}(id=${card.id})}">
-                Edit
-            </a>
+        <input type="submit"
+               value="Search">
 
-            |
+    </form>
 
-            <a th:href="@{/pokemon/delete/{id}(id=${card.id})}">
-                Delete
-            </a>
+    <table>
 
-        </td>
+        <tr>
 
-    </tr>
+            <th>ID</th>
 
-</table>
+            <th>Name</th>
+
+            <th>Type</th>
+
+            <th>HP</th>
+
+            <th>Attack</th>
+
+            <th>Damage</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        <tr th:each="card : ${cards}">
+
+            <td th:text="${card.id}"></td>
+
+            <td th:text="${card.cardName}"></td>
+
+            <td th:text="${card.cardType}"></td>
+
+            <td th:text="${card.cardHitPoints}"></td>
+
+            <td th:text="${card.cardAttackName}"></td>
+
+            <td th:text="${card.cardAttackDamage}"></td>
+
+            <td>
+
+                <a th:href="@{/pokemon/edit/{id}(id=${card.id})}">
+                    Edit
+                </a>
+
+                |
+
+                <a th:href="@{/pokemon/delete/{id}(id=${card.id})}">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
 
 </body>
 </html>
